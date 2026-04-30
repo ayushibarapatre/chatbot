@@ -13,18 +13,58 @@ function UserContext({ children }) {
   const getGeminiResponse = async (command) => {
     const text = command.toLowerCase()
 
-    if (text.includes("result") || text.includes("marks")) {
+    // 🎯 RESULT
+    if (
+      text.includes("result") ||
+      text.includes("marks") ||
+      text.includes("score")
+    ) {
       return {
         response: "Opening result page for you",
         action: "result"
       }
     }
 
-    if (text.includes("hi") || text.includes("hello")) {
-      return { response: "Hello! How can I help you?" }
+    // 🎯 PLACEMENT
+    if (
+      text.includes("placement") ||
+      text.includes("placement cell") ||
+      text.includes("jobs") ||
+      text.includes("campus placement")
+    ) {
+      return {
+        response: "Opening placement page for you",
+        action: "placement"
+      }
     }
 
-    return { response: "I did not understand" }
+    // 🎯 HOME / BACK
+    if (
+      text.includes("back") ||
+      text.includes("go back") ||
+      text.includes("home") ||
+      text.includes("home page")
+    ) {
+      return {
+        response: "Going back to home page",
+        action: "home"
+      }
+    }
+
+    // 🎯 GREETING
+    if (
+      text.includes("hi") ||
+      text.includes("hello") ||
+      text.includes("hey")
+    ) {
+      return {
+        response: "Hello! How can I help you?"
+      }
+    }
+
+    return {
+      response: "Sorry, I did not understand. Please try again."
+    }
   }
 
   return (
